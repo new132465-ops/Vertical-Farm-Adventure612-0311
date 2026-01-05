@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Vertical Farm Adventure 🌱</title>
+    <!-- Importing Cute Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --light-green: #C8E6C9;
+            --soil-brown: #795548;
+            --sky-blue: #81D4FA;
+            --sun-yellow: #FFEB3B;
+            --white: #ffffff;
+            --dark-text: #2c3e50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0f9ff;
+            color: var(--dark-text);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary-green);
+        }
+
+        /* --- Header / Hero Section --- */
+        header {
+            background: linear-gradient(180deg, var(--sky-blue) 0%, #ffffff 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .title-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 5px solid var(--primary-green);
+            animation: float 3s ease-in-out infinite;
+            max-width: 80%;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 0px var(--sun-yellow);
+            margin-bottom: 20px;
+        }
+
+        header p {
+            font-size: 1.5rem;
+            color: var(--soil-brown);
+        }
+
+        .scroll-down {
+            margin-top: 50px;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        /* --- Generic Button Style --- */
+        .cute-btn {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-family: 'Fredoka One', cursive;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #2E7D32;
+            transition: all 0.1s;
+            margin: 10px;
+            display: inline-block;
+        }
+
+        .cute-btn:active {
+            box-shadow: 0 2px 0 #2E7D32;
+            transform: translateY(3px);
+        }
+
+        .cute-btn:hover {
+            background-color: #66BB6A;
+        }
+
+        /* --- Section 1: The Interactive Tower --- */
+        .tower-section {
+            padding: 80px 20px;
+            background-color: var(--light-green);
+            text-align: center;
+        }
+
+        .tower-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .farm-visual {
+            position: relative;
+            width: 300px;
+            height: 500px;
+            background: #2c3e50;
+            border-radius: 20px;
+            border: 10px solid #bdc3c7;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .farm-layer {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: 2px dashed var(--primary-green);
+        }
+
+        .farm-layer:hover {
+            transform: scale(1.05);
+            background: rgba(76, 175, 80, 0.3);
+        }
+
+        .farm-layer::after {
+            content: "CLICK ME!";
+            position: absolute;
+            font-size: 0.8rem;
+            background: red;
+            color: white;
+            padding: 2px 5px;
+            border-radius: 5px;
+            top: -10px;
+            right: -10px;
+            font-family: 'Fredoka One';
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .farm-layer:hover::after {
+            opacity: 1;
+        }
+
+        .info-panel {
+            max-width: 500px;
+            text-align: left;
+        }
+
+        /* --- Section 2: History (Cards) --- */
+        .history-section {
+            padding: 80px 20px;
+            background-color: #fff3e0;
+        }
+        
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            cursor: pointer;
+            border-bottom: 5px solid var(--soil-brown);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* --- Section 3: Pros & Cons --- */
+        .pros-cons-section {
+            padding: 80px 20px;
+            background: #E1F5FE;
+            text-align: center;
+        }
+
+        .comparison-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .list-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 350px;
+        }
+
+        .good { border: 4px solid var(--primary-green); }
+        .bad { border: 4px solid #FF7043; }
+
+        .list-box ul {
+            list-style: none;
+            text-align: left;
+        }
+        .list-box li {
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--dark-text);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        /* --- POP UP MODAL SYSTEM --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 30px;
+            position: relative;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 5px solid var(--primary-green);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #ff5252;
+            font-weight: bold;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="title-box">
+            <h1>Vertical Farm Adventure 🏙️🌱</h1>
+            <p>Welcome to the future of farming!</p>
+            <p>Where we grow plants <strong>UP</strong> into the sky!</p>
+            <button class="cute-btn" onclick="scrollToSection('tower')">Let's Explore!</button>
+        </div>
+        <div class="scroll-down" onclick="scrollToSection('tower')">⬇️</div>
+    </header>
+
+    <!-- INTERACTIVE TOWER SECTION -->
+    <section id="tower" class="tower-section">
+        <h2>How does it work?</h2>
+        <p>Click on the parts of the tower to learn the secrets!</p>
+        <br>
+
+        <div class="tower-container">
+            <!-- Visual Representation of a Vertical Farm -->
+            <div class="farm-visual">
+                <!-- Layer 1: Lights -->
+                <div class="farm-layer" onclick="openModal('modal-lights')">
+                    💡 <span style="font-size: 1rem; margin-left:10px; color:white;">Pink Lights?</span>
+                </div>
+                <!-- Layer 2: Plants -->
+                <div class="farm-layer" onclick="openModal('modal-plants')">
+                    🌱 <span style="font-size: 1rem; margin-left:10px; color:white;">No Soil?</span>
+                </div>
+                <!-- Layer 3: Water -->
+                <div class="farm-layer" onclick="openModal('modal-water')">
+                    💧 <span style="font-size: 1rem; margin-left:10px; color:white;">Magic Water</span>
+                </div>
+                <!-- Layer 4: Tech -->
+                <div class="farm-layer" onclick="openModal('modal-ai')">
+                    🤖 <span style="font-size: 1rem; margin-left:10px; color:white;">Robot Brains</span>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <h3>The Sky Garden</h3>
+                <p>Imagine a skyscraper, but instead of people living inside, it's full of lettuce, strawberries, and herbs! This is a Vertical Farm.</p>
+                <p>It uses <strong>95% less water</strong> than normal farming.</p>
+                <button class="cute-btn" onclick="openModal('modal-general')">Read Full Story 📖</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORY SECTION -->
+    <section class="history-section">
+        <h2 style="text-align: center; margin-bottom: 30px;">⏳ The Time Machine</h2>
+        <div class="history-grid">
+            <div class="card" onclick="openModal('modal-babylon')">
+                <h3>🏰 600 BC</h3>
+                <p><strong>The Hanging Gardens of Babylon</strong></p>
+                <p>The ancient ancestors of vertical farming. Click to read more!</p>
+            </div>
+            <div class="card" onclick="openModal('modal-1999')">
+                <h3>👨‍🏫 1999</h3>
+                <p><strong>Dr. Dickson Despommier</strong></p>
+                <p>A professor in New York had a crazy idea to feed the world using skyscrapers.</p>
+            </div>
+            <div class="card" onclick="openModal('modal-today')">
+                <h3>🚀 Today</h3>
+                <p><strong>Modern Vertical Farms</strong></p>
+                <p>Japan, USA, and Singapore have giant indoor farms feeding millions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROS & CONS SECTION -->
+    <section class="pros-cons-section">
+        <h2>Is it Perfect? 🤔</h2>
+        <p>Every innovation has good sides and tricky sides.</p>
+        
+        <div class="comparison-container">
+            <div class="list-box good">
+                <h3>✅ The Super Powers</h3>
+                <ul>
+                    <li>🌱 <strong>Year-Round:</strong> Grow food in winter or summer!</li>
+                    <li>🐛 <strong>No Bugs:</strong> No need for nasty pesticides.</li>
+                    <li>🚜 <strong>Local:</strong> Grow food right in the city (fewer trucks).</li>
+                    <li>💧 <strong>Save Water:</strong> Recycles water over and over.</li>
+                </ul>
+            </div>
+
+            <div class="list-box bad">
+                <h3>❌ The Challenges</h3>
+                <ul>
+                    <li>💰 <strong>Expensive:</strong> Building these towers costs a lot of money.</li>
+                    <li>⚡ <strong>Energy Hungry:</strong> Those lights use a LOT of electricity.</li>
+                    <li>👨‍🌾 <strong>Skill Issue:</strong> You need to be a scientist, not just a farmer!</li>
+                    <li>🍎 <strong>Limited Crops:</strong> Hard to grow wheat or corn (they are too big).</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION / TIPS -->
+    <section style="padding: 60px; text-align: center; background: white;">
+        <h2>🎓 Want to try?</h2>
+        <p>You don't need a skyscraper. You can start at home!</p>
+        <button class="cute-btn" onclick="openModal('modal-diy')">Show me how! 🛠️</button>
+    </section>
+
+    <footer>
+        <p>Made with 💚 for Future Farmers.</p>
+    </footer>
+
+    <!-- ================= MODALS (POP-UPS) ================= -->
+
+    <!-- Modal: Lights -->
+    <div id="modal-lights" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-lights')">&times;</span>
+            <h2>💡 Why are the lights Pink/Purple?</h2>
+            <div class="modal-body">
+                <p>Plants don't see light like humans do! They mainly need <strong>Red</strong> and <strong>Blue</strong> light to make energy (Photosynthesis).</p>
+                <p>When you mix Red and Blue, you get... <strong>Pink/Purple!</strong></p>
+                <p>Vertical farms use special <strong>LED lights</strong> that only give the plants exactly what they need. This saves energy compared to using white light.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Plants/Hydroponics -->
+    <div id="modal-plants" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-plants')">&times;</span>
+            <h2>🌱 Where is the Soil?</h2>
+            <div class="modal-body">
+                <p>Surprise! Vertical farms usually don't use soil at all. This is called <strong>Hydroponics</strong> (growing in water) or <strong>Aeroponics</strong> (growing in mist).</p>
+                <p><strong>Why?</strong> Soil is heavy, messy, and can have bugs. </p>
+                <p>Instead, plants sit in a foam holder, and their roots hang down into nutrient-rich water. It's like a vitamin shake for plants!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Water -->
+    <div id="modal-water" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-water')">&times;</span>
+            <h2>💧 The Magic Water Cycle</h2>
+            <div class="modal-body">
+                <p>Traditional farming wastes a lot of water because it sinks into the ground or evaporates.</p>
+                <p>In a Vertical Farm, the water is a <strong>Closed Loop</strong>. The plants drink what they need, and the rest is collected, filtered, and sent back to the roots.</p>
+                <p>This allows vertical farms to use <strong>90-95% LESS water</strong> than a regular farm!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: AI -->
+    <div id="modal-ai" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-ai')">&times;</span>
+            <h2>🤖 The Robot Farmers</h2>
+            <div class="modal-body">
+                <p>Vertical farms are smart! They use sensors to check:</p>
+                <ul>
+                    <li>Temperature 🌡️</li>
+                    <li>Humidity ☁️</li>
+                    <li>CO2 Levels 💨</li>
+                </ul>
+                <p>If a plant is thirsty, the computer knows immediately. Sometimes, robots even move the plant trays around to get better airflow!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: General Story -->
+    <div id="modal-general" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-general')">&times;</span>
+            <h2>📖 The Full Story</h2>
+            <div class="modal-body">
+                <p>By the year 2050, there will be nearly 10 billion people on Earth. We are running out of land to grow food.</p>
+                <p>Vertical Farming is the solution to <strong>food security</strong>. It allows us to grow food right inside big cities like New York, Tokyo, or Bangkok.</p>
+                <p>It turns agriculture into a factory process—clean, predictable, and safe. However, we still need to figure out how to make clean electricity (solar/wind) to power the lights, otherwise, it creates too much pollution.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: DIY -->
+    <div id="modal-diy" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-diy')">&times;</span>
+            <h2>🛠️ Start Your Own Mini Farm</h2>
+            <div class="modal-body">
+                <p>You don't need a lab! Try this:</p>
+                <ol style="margin-left: 20px;">
+                    <li><strong>Get a Mason Jar:</strong> Fill it with water.</li>
+                    <li><strong>Add Nutrients:</strong> Buy liquid plant food.</li>
+                    <li><strong>Net Cup:</strong> Put a small plastic cup with holes on top.</li>
+                    <li><strong>Seed:</strong> Put a lettuce seed in a rockwool cube inside the cup.</li>
+                    <li><strong>Light:</strong> Put it under a desk lamp (or buy a cheap grow light).</li>
+                </ol>
+                <p>Watch it grow! This is the "Kratky Method" - the simplest form of hydroponics.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal: Babylon -->
+    <div id="modal-babylon" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-babylon')">&times;</span>
+            <h2>The Ancient Beginning</h2>
+            <div class="modal-body">
+                <p>King Nebuchadnezzar II built the Hanging Gardens of Babylon for his wife because she missed the green hills of her home.</p>
+                <p>While not "high-tech," it was an engineering marvel that used complex pumps to bring water up to terraces. It proved humans could manipulate nature to grow upwards!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: 1999 -->
+    <div id="modal-1999" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-1999')">&times;</span>
+            <h2>The Big Idea</h2>
+            <div class="modal-body">
+                <p>Dr. Dickson Despommier challenged his students at Columbia University: "Can you feed New York using rooftop gardens?"</p>
+                <p>They calculated it... and said "No."</p>
+                <p>So the Professor said, "Okay, what if we move the gardens INSIDE the buildings?" That moment sparked the modern Vertical Farm movement.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Today -->
+    <div id="modal-today" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-today')">&times;</span>
+            <h2>Farming Now</h2>
+            <div class="modal-body">
+                <p>Companies like AeroFarms and Plenty are building farms that look like computer server rooms.</p>
+                <p>They can grow 300 times more food per square foot than a traditional farm field. You might have already eaten salad grown in a vertical farm without knowing it!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- SOUND EFFECTS SYSTEM ---
+        // Using AudioContext to generate a beep so no external files are needed
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            if (type === 'pop') {
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.1);
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.1);
+            } else if (type === 'click') {
+                oscillator.type = 'triangle';
+                oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.1);
+            }
+        }
+
+        // --- INTERACTION LOGIC ---
+
+        // Add sound to all buttons and cards
+        document.querySelectorAll('button, .farm-layer, .card, .close-btn').forEach(el => {
+            el.addEventListener('mouseenter', () => playSound('click'));
+            el.addEventListener('click', () => playSound('pop'));
+        });
+
+        // Scroll Function
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Stop background scrolling
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Resume background scrolling
+            }
+        }
+
+        // Close modal if clicking outside the content box
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.style.display = "none";
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
